@@ -1,0 +1,92 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Main {
+    // 1. DEPOLARIMIZ (Listeler)
+    // Burası mağazamızın beyni. Sayfa isimlerini ve o sayfaların ne iş yapacağını burada tutuyoruz.
+    static List<String> sayfaIsimleri = new ArrayList<>();
+    static List<Runnable> sayfaKodlari = new ArrayList<>();
+
+    public static void main(String[] args) {
+        
+        // =====================================================================
+        // KATKIDA BULUNANLAR İÇİN REHBER (YAPAY ZEKA İLE KOD EKLEME ALANI)
+        // Yeni bir sayfa eklemek istiyorsan, aşağıdaki şablonu kopyala ve 
+        // yapay zekaya (ChatGPT, Gemini vb.) şunu söyle:
+        // "Aşağıdaki Java koduna 'Hakkımızda' adında yeni bir sayfa ekle."
+        // =====================================================================
+
+        // --- KURUCU SAYFALAR ---
+        sayfaEkle("Anasayfa", new Runnable() {
+            public void run() {
+                // Ekrana yazdırılacak metin buraya yazılır
+                System.out.println("-> Anasayfasındasın. Harika ürünler burada!");
+            }
+        });
+
+        sayfaEkle("Sepet", new Runnable() {
+            public void run() {
+                System.out.println("-> Sepetindesin. Şu an 2 ürün var, hadi alışverişi tamamla!");
+            }
+        });
+
+        // --- DİĞER GELİŞTİRİCİLERİN EKLEDİĞİ SAYFALAR BURAYA GELECEK ---
+        // ÖRNEK: Yeni bir arkadaşımız AI ile 'Favoriler' sayfasını ekledi!
+        sayfaEkle("Favoriler", new Runnable() {
+            public void run() {
+                System.out.println("-> Favorilerindesin. Beğendiğin her şey burada güvende!");
+            }
+        });
+
+        // KENDİ SAYFANI EKLEMEK İÇİN BURANIN ALTINA YENİ BİR KOD YAPIŞTIR!
+        
+        
+        
+        // =====================================================================
+        // BURADAN AŞAĞISI SİSTEMİN ÇALIŞMA MOTORUDUR (DOKUNMAYA GEREK YOK)
+        // =====================================================================
+
+        Scanner scanner = new Scanner(System.in); // Klavyeden yazılanları okumamızı sağlar
+        
+        // while(true) sonsuz bir döngüdür. Biz "0" diyene kadar menü tekrar tekrar açılır.
+        while (true) {
+            System.out.println("\n--- 🚀 SÜPER MAGAZAYA HOŞ GELDİNİZ ---");
+            
+            // Sistem, depomuzdaki (sayfaIsimleri) tüm sayfaları sayar ve ekrana listeler
+            for (int i = 0; i < sayfaIsimleri.size(); i++) {
+                System.out.println((i + 1) + ". " + sayfaIsimleri.get(i));
+            }
+            System.out.println("0. Çıkış");
+            System.out.print("Gitmek istediğin sayfanın numarasını yaz ve ENTER'a bas: ");
+            
+            // Kullanıcının girdiği sayıyı alıyoruz
+            int secim = scanner.nextInt();
+            
+            // Eğer 0 yazıldıysa programı kapatıyoruz
+            if (secim == 0) {
+                System.out.println("Görüşürüz! Yine bekleriz 👋");
+                break; // Döngüyü kır ve programı bitir
+            } 
+            // Eğer yazılan sayı listemizdeki sayfa sayısına uygunsa, o sayfayı çalıştırıyoruz
+            else if (secim > 0 && secim <= sayfaKodlari.size()) {
+                System.out.println("\n------------------------------------------------");
+                sayfaKodlari.get(secim - 1).run(); // Seçilen sayfanın kodunu (run) çalıştır
+                System.out.println("------------------------------------------------");
+            } 
+            // Eğer menüde olmayan bir sayı girildiyse uyarı veriyoruz
+            else {
+                System.out.println("Hatalı seçim! Lütfen menüdeki numaralardan birini gir.");
+            }
+        }
+        scanner.close(); // İşimiz bitince klavye okuyucusunu kapatıyoruz
+    }
+
+    // --- SİSTEM ARACI (YENİ SAYFA ÜRETİCİSİ) ---
+    // Bu metod, yukarıda sayfaEkle(...) yazdığımızda isimleri ve kodları depoya gönderir.
+    public static void sayfaEkle(String isim, Runnable kod) {
+        sayfaIsimleri.add(isim);
+        sayfaKodlari.add(kod);
+    }
+}
+1
